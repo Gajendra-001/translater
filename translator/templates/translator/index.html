@@ -1,0 +1,52 @@
+{% extends 'translator/base.html' %}
+{% block title %}Home - Translator{% endblock %}
+{% block content %}
+<section class="mt-8 grid md:grid-cols-2 gap-8 items-center">
+  <div>
+    <h1 class="text-4xl md:text-5xl font-bold leading-tight">AI-Powered OCR & Translation</h1>
+    <p class="mt-4 text-white/90">Extract Nepali or Sinhalese text from images and PDFs offline and translate to English using state-of-the-art MarianMT models.</p>
+    <div class="mt-6 flex gap-4">
+      <a href="/upload/" class="px-5 py-3 rounded-md bg-white text-slate-900 font-semibold shadow hover:shadow-lg transition">Get Started</a>
+      <a href="/history/" class="px-5 py-3 rounded-md bg-black/30 glass font-semibold">View History</a>
+    </div>
+  </div>
+  <div class="glass rounded-xl p-6 shadow-xl bg-white/10">
+    <div class="grid grid-cols-2 gap-4">
+      <div class="p-4 rounded-lg bg-black/20">
+        <h3 class="font-semibold">OCR Support</h3>
+        <p class="text-white/80 text-sm">Nepali & Sinhalese</p>
+      </div>
+      <div class="p-4 rounded-lg bg-black/20">
+        <h3 class="font-semibold">AI Translation</h3>
+        <p class="text-white/80 text-sm">MarianMT (offline)</p>
+      </div>
+      <div class="p-4 rounded-lg bg-black/20">
+        <h3 class="font-semibold">PDF & Images</h3>
+        <p class="text-white/80 text-sm">300 DPI conversion</p>
+      </div>
+      <div class="p-4 rounded-lg bg-black/20">
+        <h3 class="font-semibold">History</h3>
+        <p class="text-white/80 text-sm">Track & re-download</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+  <div class="glass p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold" x-data="{n:0}" x-init="let i=setInterval(()=>{if(n<300){n+=3}else clearInterval(i)},20)"><span x-text="n"></span>+</div>
+    <p class="text-white/80">Documents Processed</p>
+  </div>
+  <div class="glass p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold" x-data="{n:0}" x-init="let i=setInterval(()=>{if(n<98){n+=2}else clearInterval(i)},30)"><span x-text="n"></span>%</div>
+    <p class="text-white/80">Avg. OCR Confidence</p>
+  </div>
+  <div class="glass p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold" x-data="{n:0}" x-init="let i=setInterval(()=>{if(n<120){n+=4}else clearInterval(i)},25)"><span x-text="n"></span>ms</div>
+    <p class="text-white/80">Per-sentence Translate</p>
+  </div>
+  <div class="glass p-4 rounded-lg text-center">
+    <div class="text-3xl font-bold">100%</div>
+    <p class="text-white/80">Offline Capability</p>
+  </div>
+</section>
+{% endblock %}

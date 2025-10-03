@@ -1,0 +1,52 @@
+{% extends 'translator/base.html' %}
+{% block title %}History - Translator{% endblock %}
+{% block content %}
+<div class="mt-6">
+  <form method="get" class="flex gap-3 items-center mb-4">
+    <input type="text" name="q" placeholder="Search..." value="{{ request.GET.q }}" class="px-3 py-2 rounded text-black"/>
+    <select name="lang" class="px-2 py-2 rounded text-black">
+      <option value="">All</option>
+      <option value="nep" {% if request.GET.lang == 'nep' %}selected{% endif %}>Nepali</option>
+      <option value="sin" {% if request.GET.lang == 'sin' %}selected{% endif %}>Sinhalese</option>
+    </select>
+    <button class="px-4 py-2 bg-white text-slate-900 rounded">Filter</button>
+  </form>
+  <div class="glass rounded-xl overflow-hidden">
+    <table class="w-full table-auto">
+      <thead class="bg-white/10">
+        <tr>
+          <th class="p-3 text-left">ID</th>
+          <th class="p-3 text-left">Language</th>
+          <th class="p-3 text-left">Confidence</th>
+          <th class="p-3 text-left">Created</th>
+          <th class="p-3 text-left">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for job in object_list %}
+        <tr class="border-t border-white/10">
+          <td class="p-3">{{ job.id }}</td>
+          <td class="p-3">{{ job.get_source_language_display }}</td>
+          <td class="p-3">{{ job.confidence_score|default:'-' }}</td>
+          <td class="p-3">{{ job.created_at }}</td>
+          <td class="p-3">
+            <a href="{% url 'download' job.id %}" class="underline">Download</a>
+          </td>
+        </tr>
+        {% empty %}
+        <tr><td class="p-3" colspan="5">No records found.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="mt-4 flex gap-2">
+    {% if page_obj.has_previous %}
+      <a href="?page={{ page_obj.previous_page_number }}" class="px-3 py-1 bg-white/20 rounded">Prev</a>
+    {% endif %}
+    <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+    {% if page_obj.has_next %}
+      <a href="?page={{ page_obj.next_page_number }}" class="px-3 py-1 bg-white/20 rounded">Next</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,71 @@
+{% extends 'translator/base.html' %}
+{% block title %}Upload - Translator{% endblock %}
+{% block content %}
+<div x-data="upload()" class="grid md:grid-cols-2 gap-6 mt-6">
+  <div class="glass rounded-xl p-6">
+    <h2 class="text-xl font-semibold mb-4">Upload File</h2>
+    <form id="uploadForm" method="post" enctype="multipart/form-data" class="space-y-4" @submit="start()">
+      {% csrf_token %}
+      <div class="flex gap-3 items-center">
+        <label class="text-sm">Language</label>
+        <select name="source_language" class="text-black rounded px-2 py-1">
+          <option value="nep">Nepali</option>
+          <option value="sin">Sinhalese</option>
+        </select>
+      </div>
+      <div @dragover.prevent class="border-2 border-dashed border-white/50 rounded-lg p-6 text-center cursor-pointer" @drop.prevent="onDrop($event)" @click="$refs.file.click()">
+        <p class="mb-2">Drag & drop image/PDF here or click to browse</p>
+        <input x-ref="file" type="file" name="file_upload" class="hidden" @change="onFile($event)" accept="image/*,.pdf"/>
+      </div>
+      <div x-show="previewUrl" class="mt-2">
+        <img :src="previewUrl" class="max-h-48 rounded"/>
+      </div>
+      <button class="px-4 py-2 bg-white text-slate-900 rounded shadow font-semibold">Process</button>
+      <div x-show="progress>0" class="w-full bg-white/30 h-2 rounded">
+        <div class="bg-white h-2 rounded" :style="`width:${progress}%`"></div>
+      </div>
+    </form>
+  </div>
+  <div class="grid gap-4">
+    <div class="glass rounded-xl p-4">
+      <h3 class="font-semibold mb-2">Original</h3>
+      <pre class="whitespace-pre-wrap text-white/90" x-text="original"></pre>
+    </div>
+    <div class="glass rounded-xl p-4">
+      <h3 class="font-semibold mb-2">Translated</h3>
+      <pre class="whitespace-pre-wrap text-white/90" x-text="translated"></pre>
+    </div>
+    <div class="flex gap-2">
+      <button @click="copy(translated)" class="px-3 py-2 bg-white/20 rounded">Copy Translated</button>
+      <a :href="downloadUrl" class="px-3 py-2 bg-white text-slate-900 rounded" x-show="downloadUrl">Download TXT</a>
+    </div>
+  </div>
+</div>
+<script>
+function upload(){
+  return {
+    previewUrl: '', progress: 0, original: '', translated: '', downloadUrl: '',
+    onDrop(e){ this.$refs.file.files = e.dataTransfer.files; this.onFile(); },
+    onFile(){ const f=this.$refs.file.files[0]; if(!f) return; if(f.type.startsWith('image/')){ this.previewUrl=URL.createObjectURL(f);} else { this.previewUrl=''; } },
+    async start(){
+      this.progress=10;
+      const form = document.getElementById('uploadForm');
+      const fd = new FormData(form);
+      const res = await fetch('{% url "api-translate" %}', { method:'POST', body: fd});
+      this.progress=70;
+      if(res.ok){
+        const data = await res.json();
+        this.original = data.extracted_text || '';
+        this.translated = data.translated_text || '';
+        this.downloadUrl = `/download/${data.id}/`;
+        this.progress=100;
+      } else {
+        alert('Upload failed');
+        this.progress=0;
+      }
+    },
+    copy(text){ navigator.clipboard.writeText(text||''); }
+  }
+}
+</script>
+{% endblock %}

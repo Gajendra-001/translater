@@ -1,0 +1,2 @@
+/* Custom small tweaks */
+.card-glass { backdrop-filter: blur(10px); background: rgba(255,255,255,0.12); }

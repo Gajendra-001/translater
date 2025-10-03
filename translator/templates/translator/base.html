@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en" x-data="{ dark: localStorage.getItem('dark') === '1' }" x-init="$watch('dark', v => localStorage.setItem('dark', v ? '1' : '0'))" :class="{ 'dark': dark }">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Translator{% endblock %}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <style>
+        .glass { backdrop-filter: blur(10px); background: rgba(255, 255, 255, 0.1); }
+    </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 text-white">
+<nav class="sticky top-0 z-50 bg-white/10 dark:bg-black/20 glass shadow-md">
+    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3">
+        <a href="/" class="font-semibold tracking-wide">Nepali & Sinhalese Translator</a>
+        <div class="flex gap-4 items-center">
+            <a href="/upload/" class="hover:underline">Upload</a>
+            <a href="/history/" class="hover:underline">History</a>
+            <button @click="dark = !dark" class="px-3 py-1 rounded bg-white/20">Toggle Theme</button>
+        </div>
+    </div>
+</nav>
+<main class="max-w-6xl mx-auto p-4">
+    {% block content %}{% endblock %}
+</main>
+<footer class="mt-12 text-center text-white/80 py-8">
+    <p>Offline AI OCR + Translation • Tesseract • MarianMT • Django</p>
+</footer>
+</body>
+</html>

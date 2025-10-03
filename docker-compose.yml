@@ -1,0 +1,32 @@
+services:
+  libretranslate:
+    image: libretranslate/libretranslate:latest
+    container_name: libretranslate
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/languages"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  web:
+    build: .
+    container_name: nepali_sinhalese_translator
+    ports:
+      - "8001:8000"
+    volumes:
+      - ./media:/app/media
+      - ./db.sqlite3:/app/db.sqlite3
+      - ./models:/app/models
+    environment:
+      - DEBUG=False
+      - DJANGO_SECRET_KEY=your-secret-key-here
+      - HF_HUB_OFFLINE=1
+      - TRANSFORMERS_OFFLINE=1
+      - TRANSLATE_BACKEND=api
+      - TRANSLATE_API_URL=https://libretranslate.de/translate
+    depends_on:
+      - libretranslate
+    restart: unless-stopped
